@@ -158,6 +158,32 @@ fn v8_transform_callback_returns_bounds_and_rejects_finite_input_overflow() -> R
 }
 
 #[test]
+fn v8_color_and_path_length_callbacks_use_real_js_inputs() -> Result<(), String> {
+    let script = r#"(() => JSON.stringify({
+        color: globalThis.__katanaIsValidCssColor('rgb(1, 2, 3)'),
+        currentColor: globalThis.__katanaIsValidCssColor('currentColor'),
+        invalidColor: globalThis.__katanaIsValidCssColor('inherit'),
+        pathLength: globalThis.__katanaSvgPathLength('M0,0 L3,4'),
+        invalidPathLength: globalThis.__katanaSvgPathLength('not a path')
+    }))()"#;
+    let output =
+        DiagramV8Runtime::render(&[DiagramRuntimeScript::borrowed("color-path-length", script)])?;
+    let result: serde_json::Value =
+        serde_json::from_str(&output).map_err(|error| error.to_string())?;
+    assert_eq!(
+        result,
+        serde_json::json!({
+            "color": true,
+            "currentColor": true,
+            "invalidColor": false,
+            "pathLength": 5,
+            "invalidPathLength": 0
+        })
+    );
+    Ok(())
+}
+
+#[test]
 fn v8_transform_callback_uses_own_fields_despite_prototype_setter() -> Result<(), String> {
     let script = r#"(() => {
         const previous = Object.getOwnPropertyDescriptor(Object.prototype, 'x');
