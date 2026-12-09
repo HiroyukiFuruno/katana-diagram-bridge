@@ -813,10 +813,12 @@ source = "git+https://github.com/HiroyukiFuruno/katana-render-support.git?rev=c9
 dependencies = [
  "katana-render-contract",
  "moka",
+ "nix",
  "same-file",
  "serde",
  "serde_json",
  "sha2",
+ "tempfile",
  "thiserror",
  "tracing",
  "xmltree",
@@ -825,7 +827,7 @@ dependencies = [
 [[package]]
 name = "katana-svg-engine"
 version = "0.4.26"
-source = "git+https://github.com/HiroyukiFuruno/katana-svg-engine.git?rev=c4f518796f1c759e5c3644d107889cc868b233d6#c4f518796f1c759e5c3644d107889cc868b233d6"
+source = "git+https://github.com/HiroyukiFuruno/katana-svg-engine.git?rev=ab6002d8b2a7b3a93eb7a8ea2f1693bd9863cf15#ab6002d8b2a7b3a93eb7a8ea2f1693bd9863cf15"
 dependencies = [
  "base64",
  "bytemuck",
