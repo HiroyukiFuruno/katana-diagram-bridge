@@ -23,3 +23,5 @@ jobs:
         with:
           bun-version: '1.4.5'
       - run: bun test --path-ignore-patterns 'tmp/**' ./scripts/dom-provenance_test.ts
+      - run: bun install --frozen-lockfile
+      - run: bun test --path-ignore-patterns 'tmp/**' ./scripts/bundle/
