@@ -1,6 +1,6 @@
 # KatanA Diagram Bridge
 
-Mermaid、Draw.io、MathJaxが使用するV8実行と、SVG・図形・フォントの接続を提供します。移植元は [KRR `805d1992`](https://github.com/HiroyukiFuruno/katana-render-runtime/tree/805d199265c015b515af11f3e5db640a59203d04) です。
+Mermaid、Draw.io、MathJaxが使用するV8実行と、SVG・図形・フォントの接続を提供します。移植元は [KRR `805d1992`](https://github.com/yukiyukiyukihiro/katana-render-runtime/tree/805d199265c015b515af11f3e5db640a59203d04) です。
 
 図形とフォントの演算、V8への登録、実レンダラーとの境界に必要な検査を実行します。
 
